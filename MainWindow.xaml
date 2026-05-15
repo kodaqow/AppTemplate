@@ -1,0 +1,57 @@
+﻿<Window x:Class="AppTemplate.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:AppTemplate"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid>
+        <StackPanel Margin="20">
+            <!-- Nabindujte Text na vlastnosť Name -->
+            <TextBlock Text="{Binding Name, StringFormat='Hrdina: {0}'}" 
+                       FontSize="22"
+                       Foreground="Gold"
+                       HorizontalAlignment="Center"
+                       Margin="0,0,0,20"/>
+
+            <Label Content="UPRAVIT JMÉNO:"
+                   FontSize="16"
+                   Foreground="Black"
+                   HorizontalAlignment="Center"/>
+            
+            <!--Pridajte binding a UpdateSourceTrigger -->
+            <TextBox Margin="0,5,0,15" Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}"/>
+
+            <Separator Background="#444" Margin="0,10"/>
+            
+            <!-- SLIDER PRE HEALTH A PROGRESSBAR -->
+            <Label Content="HEALTH" HorizontalAlignment="Center" FontSize="16"/>
+            <Slider Name="sliderHealth"
+                    Minimum="0" 
+                    Maximum="100" 
+                    FontSize="16"
+                    Value="100" 
+                    Margin="0,10"/>
+
+            <!-- SLIDER A TEXTBOX PRE STRENGTH (SYNCHRONIZOVANE) -->
+            <Label Content="STRENGTH" HorizontalAlignment="Center" FontSize="16"/>
+            <Slider Name="sliderStrength"
+                    Minimum="0"
+                    Maximum="100"
+                    Value="50"
+                    Margin="0,10"/>
+
+            <Button Name="btnReset" 
+                    Content="RESET STATS"
+                    Margin="0,20,0,0"
+                    Height="30" 
+                    FontSize="16"
+                    Cursor="Hand"
+                    FontWeight="Bold"
+                    Background="Aqua"
+                    Foreground="Black"
+                    Click="btnReset_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
